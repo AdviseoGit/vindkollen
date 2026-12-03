@@ -2745,6 +2745,17 @@ async def avtalskoll():
     return _serve_static_html("static/avtalskoll.html")
 
 
+@app.get("/avtalskoll/exempel", response_class=HTMLResponse)
+async def avtalskoll_exempel():
+    """Fiktivt exempel på en levererad avtalskoll."""
+    return _serve_static_html("static/avtalskoll-exempel.html")
+
+
+@app.get("/avtalskoll/exempel/", include_in_schema=False)
+async def avtalskoll_exempel_slash():
+    return RedirectResponse("/avtalskoll/exempel", status_code=301)
+
+
 # Catch-all for HTML pages
 # ---------------------------------------------------------------------------
 # IMPORTANT: This MUST stay last — FastAPI matches routes in registration

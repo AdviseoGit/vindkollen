@@ -17,6 +17,7 @@ STATIC_PAGES = [
     ("/for-byraer", "0.7", "monthly"),
     ("/for-projektorer", "0.7", "monthly"),
     ("/avtalskoll", "0.9", "monthly"),
+    ("/avtalskoll/exempel", "0.8", "monthly"),
     ("/avtalsgranskning-vindkraftsarrende", "0.8", "monthly"),
     ("/kalkylator", "0.9", "weekly"),
     ("/arrendekalkylator", "0.9", "weekly"),
@@ -61,8 +62,14 @@ STATIC_PAGES = [
 
 # lastmod som ska sättas explicit (bara när innehållet faktiskt ändrats).
 LASTMOD_OVERRIDE = {
-    "/markagare": "2026-11-27",
-    "/arrendekalkylator": "2026-11-27",
+    "/markagare": "2026-12-03",
+    "/arrendekalkylator": "2026-12-03",
+    "/avtalskoll": "2026-12-03",
+    "/avtalskoll/exempel": "2026-12-03",
+    "/ersattning-for-vindkraft": "2026-12-03",
+    "/arrendeavtal-vindkraft": "2026-12-03",
+    "/avtalsgranskning-vindkraftsarrende": "2026-12-03",
+    "/arrendera-ut-mark-till-solceller": "2026-12-03",
 }
 
 
