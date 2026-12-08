@@ -1322,6 +1322,19 @@ def _is_test_clause():
     )
 
 
+AVTALSKOLL_GRATIS_TOTALT = 3
+AVTALSKOLL_PRIS = 695
+_avtalskoll_cache: dict = {"t": 0.0, "antal": 0}
+
+
+async def _count_avtalskoll_orders(session, exclude_email: Optional[str] = None) -> int:
+    """Antal riktiga avtalskoll-beställningar (segment=avtalskoll, inte testrad)."""
+    q = select(func.count(Lead.id)).where(Lead.segment == "avtalskoll", ~_is_test_clause())
+    if exclude_email:
+        q = q.where(Lead.email != exclude_email)
+    return (await session.execute(q)).scalar_one() or 0
+
+
 def _not_test_row():
     return (~_is_test_clause(),)
 
@@ -1411,8 +1424,13 @@ async def capture_qualified_lead(lead: QualifiedLeadIn, background: BackgroundTa
         # följer med i ägarnotisen; utskicket till partnern sker först när
         # länken bekräftats, eller direkt om partnern har auto_send påslaget.
         stored, proposal_html, auto_partners = await _match_and_stage(session, payload["email"])
+        mail_data = dict(payload)
+        if payload["segment"] == "markagare":
+            mail_data["avtalskoll_gratis_kvar"] = max(
+                0, AVTALSKOLL_GRATIS_TOTALT - await _count_avtalskoll_orders(session, exclude_email=payload["email"])
+            )
 
-    background.add_task(_deliver_qualified, dict(payload), score, tier, proposal_html)
+    background.add_task(_deliver_qualified, mail_data, score, tier, proposal_html)
     for p in auto_partners:
         background.add_task(_send_handover, stored, p, "auto")
     # Passa på att tömma kön av karensatta överlämningar medan vi ändå kör.
@@ -1539,14 +1557,15 @@ def _deliver_avtalskoll(data: dict, score: int, tier: str):
 
 @app.post("/api/lead/avtalskoll")
 async def capture_avtalskoll_order(lead: AvtalskollIn, background: BackgroundTasks):
-    """Ta emot en beställning av avtalskoll (695 kr, faktureras efter leverans)."""
+    """Ta emot en beställning av avtalskoll (tre första gratis, sedan 695 kr efter leverans)."""
     contract = lead.contract_text.strip()
     message = (
         f"Teknik: {lead.technology}; PDF via mejl: {'ja' if lead.sends_pdf else 'nej'}"
         + ("\n\n" + contract if contract else "")
     )
+    email = _normalise_email(lead.email)
     payload = {
-        "email": _normalise_email(lead.email),
+        "email": email,
         "name": lead.name,
         "county": lead.county,
         "role": f"avtalskoll: {lead.technology}",
@@ -1563,6 +1582,14 @@ async def capture_avtalskoll_order(lead: AvtalskollIn, background: BackgroundTas
         return JSONResponse({"status": "ok", "persisted": False, "segment": "avtalskoll"})
 
     async with async_session() as session:
+        # Gratis om det var en av de tre första riktiga beställningarna (egen tidigare rad räknas inte).
+        antal_innan = await _count_avtalskoll_orders(session, exclude_email=email)
+        gratis = antal_innan < AVTALSKOLL_GRATIS_TOTALT
+        erbjudande = (
+            f"Erbjudande: gratis ({antal_innan + 1} av {AVTALSKOLL_GRATIS_TOTALT})"
+            if gratis else f"Erbjudande: {AVTALSKOLL_PRIS} kr"
+        )
+        payload["message"] = f"{erbjudande}; {message}"
         stmt = pg_insert(Lead).values(**payload)
         stmt = stmt.on_conflict_do_update(
             index_elements=["email"],
@@ -1570,13 +1597,36 @@ async def capture_avtalskoll_order(lead: AvtalskollIn, background: BackgroundTas
         ).returning(Lead.id)
         lead_id = (await session.execute(stmt)).scalar_one()
         await session.commit()
+    _avtalskoll_cache["t"] = 0.0
 
     mail_data = dict(payload)
-    mail_data.update(technology=lead.technology, sends_pdf=lead.sends_pdf, contract_text=contract)
+    mail_data.update(technology=lead.technology, sends_pdf=lead.sends_pdf, contract_text=contract, gratis=gratis)
     background.add_task(_deliver_avtalskoll, mail_data, score, tier)
     background.add_task(_sync_pending_core_leads)
 
-    return {"status": "ok", "persisted": True, "id": lead_id, "segment": "avtalskoll"}
+    return {"status": "ok", "persisted": True, "id": lead_id, "segment": "avtalskoll", "gratis": gratis}
+
+
+@app.get("/api/avtalskoll/erbjudande")
+async def avtalskoll_erbjudande():
+    """Hur många av de tre gratis avtalskollarna som finns kvar (riktiga beställningar, cache 60 s)."""
+    import time
+
+    if not async_session:
+        return JSONResponse({"error": "unavailable"}, status_code=503)
+    if time.monotonic() - _avtalskoll_cache["t"] > 60:
+        try:
+            async with async_session() as session:
+                _avtalskoll_cache.update(antal=await _count_avtalskoll_orders(session), t=time.monotonic())
+        except Exception as e:  # noqa: BLE001
+            print(f"[avtalskoll] erbjudande count failed: {e}")
+            return JSONResponse({"error": "unavailable"}, status_code=503)
+    return JSONResponse(
+        {"gratis_totalt": AVTALSKOLL_GRATIS_TOTALT,
+         "gratis_kvar": max(0, AVTALSKOLL_GRATIS_TOTALT - _avtalskoll_cache["antal"]),
+         "pris": AVTALSKOLL_PRIS},
+        headers={"Cache-Control": "public, max-age=60"},
+    )
 
 
 def _deliver_bevakning(data: dict) -> None:
@@ -2741,7 +2791,7 @@ async def for_projektorer():
 
 @app.get("/avtalskoll", response_class=HTMLResponse)
 async def avtalskoll():
-    """Beställningsbar avtalskoll för markägare: 10-punktsgenomgång, 695 kr efter leverans."""
+    """Beställningsbar avtalskoll för markägare: 10-punktsgenomgång, tre första gratis, sedan 695 kr efter leverans."""
     return _serve_static_html("static/avtalskoll.html")
 
 

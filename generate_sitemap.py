@@ -64,7 +64,7 @@ STATIC_PAGES = [
 LASTMOD_OVERRIDE = {
     "/markagare": "2026-12-03",
     "/arrendekalkylator": "2026-12-03",
-    "/avtalskoll": "2026-12-03",
+    "/avtalskoll": "2026-12-08",
     "/avtalskoll/exempel": "2026-12-03",
     "/ersattning-for-vindkraft": "2026-12-03",
     "/arrendeavtal-vindkraft": "2026-12-03",

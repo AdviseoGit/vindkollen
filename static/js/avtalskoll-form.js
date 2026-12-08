@@ -7,6 +7,23 @@
   var text = document.getElementById('ak-text');
   var MAX = 60000;
 
+  // Statisk text = gratiserbjudandet. Slut på gratisplatser: byt till betalt. Misslyckas anropet står texten kvar.
+  fetch('/api/avtalskoll/erbjudande')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (o) {
+      if (!o || typeof o.gratis_kvar !== 'number') return;
+      if (o.gratis_kvar > 0) {
+        var kvar = document.getElementById('ak-kvar');
+        if (kvar) {
+          kvar.textContent = o.gratis_kvar + ' av ' + o.gratis_totalt + ' gratis kvar';
+          kvar.classList.remove('hidden');
+        }
+      } else {
+        document.querySelectorAll('[data-ak-offer]').forEach(function (el) { el.textContent = el.getAttribute('data-paid'); });
+      }
+    })
+    .catch(function () {});
+
   function showError(msg) {
     errBox.textContent = msg;
     errBox.classList.remove('hidden');
@@ -79,8 +96,12 @@
           return showError(detailMessage(res.data) || 'Något gick fel. Försök igen eller mejla info@vindkoll.se.');
         }
         if (typeof gtag === 'function') {
-          gtag('event', 'avtalskoll_order', { technology: technology, county: county, value: 695, currency: 'SEK' });
+          gtag('event', 'avtalskoll_order', { technology: technology, county: county, value: res.data.gratis ? 0 : 695, currency: 'SEK' });
         }
+        var price = document.getElementById('ak-success-price');
+        if (price) price.textContent = res.data.gratis
+          ? 'Den här avtalskollen är gratis – du är en av de tre första. Ingen faktura.'
+          : 'Du får en faktura på 695 kr inkl. moms efter leverans.';
         form.classList.add('hidden');
         okBox.classList.remove('hidden');
         okBox.scrollIntoView({ behavior: 'smooth', block: 'center' });

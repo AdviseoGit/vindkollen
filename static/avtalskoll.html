@@ -12,12 +12,12 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Avtalskoll: få ditt arrendeavtal genomgånget på 10 punkter | Vindkollen</title>
-<meta name="description" content="Avtalskoll: en skriftlig genomgång av ditt arrendeavtal för vind, sol eller batteri på 10 punkter. 695 kr inkl. moms, faktureras efter leverans. Svar inom 3 vardagar."/>
+<meta name="description" content="Avtalskoll: en skriftlig genomgång av ditt arrendeavtal för vind, sol eller batteri på 10 punkter. De tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr inkl. moms. Svar inom 3 vardagar."/>
 <link href="https://vindkoll.se/avtalskoll" rel="canonical"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
 <meta content="#030712" name="theme-color"/>
 <meta content="Avtalskoll: få ditt arrendeavtal genomgånget på 10 punkter | Vindkollen" property="og:title"/>
-<meta content="En skriftlig genomgång (max en A4) av ditt arrendeavtal på 10 punkter. 695 kr inkl. moms, faktureras efter leverans. Svar inom 3 vardagar." property="og:description"/>
+<meta content="En skriftlig genomgång (max en A4) av ditt arrendeavtal på 10 punkter. De tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr inkl. moms. Svar inom 3 vardagar." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://vindkoll.se/avtalskoll" property="og:url"/>
 <meta content="sv_SE" property="og:locale"/>
@@ -51,7 +51,7 @@
       "@id": "https://vindkoll.se/avtalskoll#service",
       "name": "Avtalskoll – genomgång av arrendeavtal på 10 punkter",
       "serviceType": "Förgranskning av arrendeavtal för vind, sol och batteri",
-      "description": "Avtalskoll: en skriftlig genomgång av ditt arrendeavtal för vind, sol eller batteri på 10 punkter. 695 kr inkl. moms, faktureras efter leverans. Svar inom 3 vardagar.",
+      "description": "Avtalskoll: en skriftlig genomgång av ditt arrendeavtal för vind, sol eller batteri på 10 punkter. De tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr inkl. moms. Svar inom 3 vardagar.",
       "areaServed": { "@type": "Country", "name": "Sverige" },
       "audience": { "@type": "Audience", "audienceType": "Markägare" },
       "provider": { "@type": "Organization", "name": "Adviseo AB", "url": "https://vindkoll.se/" },
@@ -60,6 +60,7 @@
         "@type": "Offer",
         "price": "695",
         "priceCurrency": "SEK",
+        "description": "De tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr inkl. moms.",
         "availability": "https://schema.org/InStock",
         "url": "https://vindkoll.se/avtalskoll"
       }
@@ -79,7 +80,7 @@
             "name": "Vad kostar det?",
             "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "695 kr inklusive moms. Du betalar inget i förväg: vi fakturerar efter att du fått genomgången."
+                  "text": "De tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr inkl. moms. Du betalar inget i förväg: efter de tre gratis fakturerar vi först efter att du fått genomgången."
             }
       },
       {
@@ -151,8 +152,10 @@
 <div class="max-w-5xl mx-auto px-6">
 <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-6 uppercase tracking-wider">Markägare · Vind, sol och batteri</div>
 <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 leading-[1.1]">Avtalskoll – <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">få ditt arrendeavtal genomgånget på 10 punkter</span></h1>
-<p class="text-xl text-slate-300 mb-4 leading-relaxed max-w-3xl"><b class="text-white">Avtalskoll är en skriftlig genomgång av ditt arrendeavtal för vind, sol eller batteri.</b> Du får den på max en A4, uppdelad på 10 punkter. Den kostar <b class="text-white">695 kr inkl. moms</b>, faktureras först efter leverans, och du får svar <b class="text-white">inom 3 vardagar</b>.</p>
-<a class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold transition shadow-lg mt-4" href="#bestall">Beställ avtalskoll – 695 kr →</a>
+<p class="text-xl text-slate-300 mb-4 leading-relaxed max-w-3xl"><b class="text-white">Avtalskoll är en skriftlig genomgång av ditt arrendeavtal för vind, sol eller batteri.</b> Du får den på max en A4, uppdelad på 10 punkter. Du får svar <b class="text-white">inom 3 vardagar</b>.</p>
+<p class="text-2xl text-emerald-300 font-bold mb-2 max-w-3xl" data-ak-offer data-paid="695 kr inkl. moms, faktureras efter leverans.">De tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr inkl. moms.</p>
+<p class="text-sm text-emerald-400 mb-2 hidden" id="ak-kvar"></p>
+<a class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold transition shadow-lg mt-4" href="#bestall" data-ak-offer data-paid="Beställ avtalskoll för 695 kr →">Beställ gratis avtalskoll →</a>
 <a class="inline-flex items-center justify-center text-blue-300 hover:text-white px-4 py-4 mt-4 ml-2 font-semibold transition underline underline-offset-4" href="/avtalskoll/exempel">Se ett exempel →</a>
 </div>
 </header>
@@ -185,9 +188,9 @@
 <ol class="space-y-4 text-slate-300 max-w-3xl">
 <li class="flex gap-3"><span class="text-blue-400 font-bold shrink-0">1.</span><span><b class="text-white">Du skickar avtalet.</b> Klistra in texten, ladda upp en .txt-fil eller kryssa i att du mejlar en PDF.</span></li>
 <li class="flex gap-3"><span class="text-blue-400 font-bold shrink-0">2.</span><span><b class="text-white">Vi går igenom det.</b> Genomgången tas fram med AI-stöd och läses av en människa innan den skickas.</span></li>
-<li class="flex gap-3"><span class="text-blue-400 font-bold shrink-0">3.</span><span><b class="text-white">Du får genomgången på e-post</b> inom 3 vardagar, tillsammans med en faktura på 695 kr.</span></li>
+<li class="flex gap-3"><span class="text-blue-400 font-bold shrink-0">3.</span><span><b class="text-white">Du får genomgången på e-post</b> inom 3 vardagar, tillsammans med en faktura på 695 kr (om du inte är en av de tre första – de är gratis).</span></li>
 </ol>
-<p class="text-slate-400 mt-6 max-w-3xl"><b class="text-white">Pris:</b> 695 kr inkl. moms, faktureras efter leverans. Ingen betalning i förväg.</p>
+<p class="text-slate-400 mt-6 max-w-3xl"><b class="text-white">Pris:</b> <span data-ak-offer data-paid="695 kr inkl. moms, faktureras efter leverans. Ingen betalning i förväg.">De tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr inkl. moms. Ingen betalning i förväg.</span></p>
 </section>
 
 <section class="max-w-4xl mx-auto px-6 pt-14" id="exempel-lank">
@@ -196,7 +199,7 @@
 
 <section class="max-w-4xl mx-auto px-6 py-16" id="bestall">
 <div class="bg-gradient-to-br from-blue-900/40 to-emerald-900/25 border border-blue-500/30 rounded-3xl p-8 md:p-10">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-4 uppercase tracking-wider">695 kr · faktureras efter leverans</div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-4 uppercase tracking-wider" data-ak-offer data-paid="695 kr inkl. moms · faktureras efter leverans">Tre första gratis (värde 695 kr) · sedan 695 kr</div>
 <h2 class="text-3xl font-bold text-white mb-3">Beställ avtalskoll</h2>
 <p class="text-slate-300 mb-8 leading-relaxed">Fyll i uppgifterna och skicka in avtalet. Du betalar inget nu.</p>
 <form class="space-y-5" id="avtalskoll-form" novalidate>
@@ -253,10 +256,11 @@
 <span>Jag samtycker till att Vindkollen/Adviseo använder mina uppgifter och mitt avtal bara för att leverera avtalskollen och fakturera mig.</span></label>
 </div>
 <div class="text-red-400 text-sm hidden" id="ak-error" role="alert"></div>
-<button class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-4 rounded-xl font-bold text-lg transition shadow-lg" id="ak-submit" type="submit">Beställ avtalskoll – 695 kr efter leverans →</button>
+<button class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-4 rounded-xl font-bold text-lg transition shadow-lg" id="ak-submit" type="submit" data-ak-offer data-paid="Beställ avtalskoll för 695 kr efter leverans →">Beställ gratis avtalskoll →</button>
 </form>
 <div class="hidden p-6 bg-emerald-500/15 border border-emerald-500/30 rounded-xl text-emerald-200" id="ak-success" role="status">
 <div class="font-bold text-lg mb-1">Tack – vi återkommer inom 3 vardagar.</div>
+<div class="mb-2" id="ak-success-price"></div>
 Du får ett bekräftelsemejl. Kryssade du i att du skickar avtalet som PDF: svara på det mejlet och bifoga PDF:en.
 </div>
 </div>
@@ -265,7 +269,7 @@ Du får ett bekräftelsemejl. Kryssade du i att du skickar avtalet som PDF: svar
 <section class="max-w-4xl mx-auto px-6 py-14 border-t border-slate-900">
 <h2 class="text-3xl font-bold text-white mb-8">Vanliga frågor</h2>
 <div class="space-y-3">
-<details class="group bg-slate-900/40 border border-slate-800 rounded-xl p-5"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between gap-4">Vad kostar det?<span class="text-blue-400 group-open:rotate-45 transition">+</span></summary><p class="text-slate-400 mt-3 leading-relaxed">695 kr inklusive moms. Du betalar inget i förväg: vi fakturerar efter att du fått genomgången.</p></details>
+<details class="group bg-slate-900/40 border border-slate-800 rounded-xl p-5"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between gap-4">Vad kostar det?<span class="text-blue-400 group-open:rotate-45 transition">+</span></summary><p class="text-slate-400 mt-3 leading-relaxed">De tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr inkl. moms. Du betalar inget i förväg: efter de tre gratis fakturerar vi först efter att du fått genomgången.</p></details>
 <details class="group bg-slate-900/40 border border-slate-800 rounded-xl p-5"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between gap-4">Är det juridisk rådgivning?<span class="text-blue-400 group-open:rotate-45 transition">+</span></summary><p class="text-slate-400 mt-3 leading-relaxed">Nej. Avtalskoll är en strukturerad förgranskning som visar var i avtalet du bör vara uppmärksam. Den gör ditt jurist- eller advokatbesök kortare och billigare, men ersätter det inte.</p></details>
 <details class="group bg-slate-900/40 border border-slate-800 rounded-xl p-5"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between gap-4">Vad händer med mitt avtal?<span class="text-blue-400 group-open:rotate-45 transition">+</span></summary><p class="text-slate-400 mt-3 leading-relaxed">Vi använder avtalet och dina uppgifter bara för att ta fram genomgången och fakturera. Genomgången tas fram med AI-stöd och läses av en människa. Vill du att avtalet raderas efter leverans, säg till så gör vi det.</p></details>
 <details class="group bg-slate-900/40 border border-slate-800 rounded-xl p-5"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between gap-4">Mitt avtal är en PDF – går det bra?<span class="text-blue-400 group-open:rotate-45 transition">+</span></summary><p class="text-slate-400 mt-3 leading-relaxed">Ja. Kryssa i rutan "Jag skickar avtalet som PDF via mejl" i formuläret. Du får ett bekräftelsemejl och svarar på det med PDF:en som bilaga.</p></details>

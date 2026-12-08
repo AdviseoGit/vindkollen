@@ -50,7 +50,7 @@ SEGMENTS = {
     },
     "avtalskoll": {
         "label": "Avtalskoll",
-        "beskrivning": "Markägare som beställt 10-punktsgenomgång av sitt arrendeavtal (695 kr)",
+        "beskrivning": "Markägare som beställt 10-punktsgenomgång av sitt arrendeavtal (tre första gratis, sedan 695 kr)",
         "base_score": 60,
         "landing": "/avtalskoll",
     },
@@ -255,7 +255,7 @@ def build_owner_email_html(d: dict, score: int, tier: str) -> str:
     if segment == "markagare":
         avtalskoll_block = (
             '<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;'
-            'padding:10px 12px;margin:0 8px 12px;font-size:14px"><b>Erbjud avtalskoll (695 kr):</b> '
+            'padding:10px 12px;margin:0 8px 12px;font-size:14px"><b>Erbjud avtalskoll (tre första gratis, sedan 695 kr):</b> '
             '<a href="https://vindkoll.se/avtalskoll">https://vindkoll.se/avtalskoll</a></div>'
         )
 
@@ -320,7 +320,8 @@ def build_avtalskoll_owner_email_html(d: dict, score: int, tier: str) -> str:
         _row("Län", e(d.get("county"))),
         _row("Teknik", e(d.get("technology"))),
         _row("Skickar avtalet som PDF via mejl", bool(d.get("sends_pdf"))),
-        _row("Pris", "695 kr inkl. moms, faktureras efter leverans (svar inom 3 vardagar)"),
+        _row("Pris", "Gratis – en av de tre första (ingen faktura). Svar inom 3 vardagar"
+             if d.get("gratis") else "695 kr inkl. moms, faktureras efter leverans (svar inom 3 vardagar)"),
         _row("Poäng", f"{score}/100 (tier {tier})"),
         _row("Källa", e(d.get("source"))),
     ])
@@ -343,6 +344,11 @@ def build_avtalskoll_welcome_email_html(d: dict) -> str:
     from html import escape
 
     name = escape((d.get("name") or "").strip())
+    price_line = (
+        "<b>Den här avtalskollen är gratis</b> – du är en av de tre första. Ingen faktura."
+        if d.get("gratis") else
+        "Du får en faktura på <b>695 kr inkl. moms</b> efter leverans. Du betalar inget i förväg."
+    )
     pdf_note = (
         '<p style="margin:0 0 14px"><b>Du kryssade i att du skickar avtalet som PDF.</b> '
         "Svara på detta mejl och bifoga PDF:en så sätter vi igång.</p>"
@@ -362,7 +368,7 @@ def build_avtalskoll_welcome_email_html(d: dict) -> str:
         "<li>Vi går igenom avtalet. Genomgången tas fram med AI-stöd och läses av en människa "
         "innan den skickas.</li>"
         "<li>Du får genomgången på e-post <b>inom 3 vardagar</b>.</li>"
-        "<li>Du får en faktura på <b>695 kr inkl. moms</b> efter leverans. Du betalar inget i förväg.</li>"
+        f"<li>{price_line}</li>"
         "</ol>"
         '<p style="margin:0 0 14px">Avtalskoll är inte juridisk rådgivning. Det är en strukturerad '
         "förgranskning som gör ditt jurist- eller advokatbesök kortare och billigare.</p>"
@@ -383,7 +389,7 @@ _SEGMENT_INTRO = {
             ("Avtalskoll",
              "https://vindkoll.se/avtalskoll?utm_source=vindkoll&utm_medium=email&utm_campaign=markagare_welcome",
              "vi går igenom ditt arrendeavtal mot 10 punkter och svarar inom 3 vardagar – "
-             "695 kr inkl. moms, faktureras efter leverans. Inte juridisk rådgivning."),
+             "de tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr. Inte juridisk rådgivning."),
             # Arrendekalkylatorn lovar "checklistan innan du skriver på" —
             # den ska ligga först, inte en länk tillbaka till kalkylatorn.
             ("Checklistan: de tio punkter en rådgivare granskar innan du skriver på",
@@ -442,6 +448,11 @@ def build_welcome_email_html(d: dict) -> str:
     name = (d.get("name") or "").strip()
     hej = f"Hej {name}," if name else "Hej,"
     intro, links = _SEGMENT_INTRO[segment]
+    if segment == "markagare" and d.get("avtalskoll_gratis_kvar") == 0:
+        # Gratiserbjudandet är slut: säg inte "gratis" i mejlet.
+        links = [(*links[0][:2], links[0][2].replace(
+            "de tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr.",
+            "695 kr inkl. moms, faktureras efter leverans.")), *links[1:]]
     link_html = "".join(
         f'<li style="margin-bottom:6px"><a href="{l[1]}" style="color:{_BRAND}">{l[0]}</a>'
         + (f": {l[2]}" if len(l) > 2 else "")
