@@ -108,6 +108,77 @@
         </ul>
         <p>För ett modernt vindkraftverk med en effekt på 5–7 MW ligger det genomsnittliga arrendet ofta mellan <strong>200 000 och 350 000 kronor per verk och år</strong>. Med en avtalstid på 30–35 år rör det sig alltså om flermiljonbelopp per verk.</p>
 
+<section class="not-prose my-10" id="avtalskoll-form-sektion">
+<div class="bg-gradient-to-br from-blue-900/40 to-emerald-900/25 border border-blue-500/30 rounded-3xl p-6 md:p-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-4 uppercase tracking-wider" data-ak-offer data-paid="695 kr inkl. moms · faktureras efter leverans">Tre första gratis (värde 695 kr) · sedan 695 kr</div>
+<p class="text-sm text-emerald-400 mb-2 hidden" id="ak-kvar"></p>
+<h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Har du fått ett arrendeavtal? Få det granskat gratis</h2>
+<p class="text-slate-300 mb-2 leading-relaxed">10 punkter, skriftligt svar inom 3 vardagar. <span data-ak-offer data-paid="Avtalskoll kostar 695 kr inkl. moms, faktureras efter leverans.">De tre första avtalskollarna är gratis (värde 695 kr), sedan 695 kr.</span></p>
+<p class="mb-8 text-sm"><a class="text-blue-400 hover:text-white font-semibold underline underline-offset-4 transition" href="/avtalskoll/exempel">Se ett exempel</a> <span class="text-slate-600 mx-2">·</span> <a class="text-blue-400 hover:text-white font-semibold underline underline-offset-4 transition" href="/avtalskoll">Mer om avtalskoll</a></p>
+<form class="space-y-5" id="avtalskoll-form" data-source="arrendera-ut-mark" novalidate>
+<div class="grid sm:grid-cols-2 gap-4">
+<div><label class="block text-sm font-semibold text-slate-300 mb-2" for="ak-name">Namn</label>
+<input class="w-full bg-slate-950 border border-slate-700 px-4 py-3 rounded-xl outline-none focus:border-blue-500 text-white placeholder-slate-500" id="ak-name" name="name" placeholder="För- och efternamn" required type="text" maxlength="255" autocomplete="name"/></div>
+<div><label class="block text-sm font-semibold text-slate-300 mb-2" for="ak-email">E-post</label>
+<input class="w-full bg-slate-950 border border-slate-700 px-4 py-3 rounded-xl outline-none focus:border-blue-500 text-white placeholder-slate-500" id="ak-email" name="email" placeholder="namn@exempel.se" required type="email" autocomplete="email"/></div>
+</div>
+<div><label class="block text-sm font-semibold text-slate-300 mb-2" for="ak-county">Län</label>
+<select class="w-full bg-slate-950 border border-slate-700 px-4 py-3 rounded-xl outline-none focus:border-blue-500 text-white placeholder-slate-500" id="ak-county" name="county" required>
+<option value="">Välj län</option>
+<option value="Blekinge län">Blekinge län</option>
+<option value="Dalarnas län">Dalarnas län</option>
+<option value="Gotlands län">Gotlands län</option>
+<option value="Gävleborgs län">Gävleborgs län</option>
+<option value="Hallands län">Hallands län</option>
+<option value="Jämtlands län">Jämtlands län</option>
+<option value="Jönköpings län">Jönköpings län</option>
+<option value="Kalmar län">Kalmar län</option>
+<option value="Kronobergs län">Kronobergs län</option>
+<option value="Norrbottens län">Norrbottens län</option>
+<option value="Skåne län">Skåne län</option>
+<option value="Stockholms län">Stockholms län</option>
+<option value="Södermanlands län">Södermanlands län</option>
+<option value="Uppsala län">Uppsala län</option>
+<option value="Värmlands län">Värmlands län</option>
+<option value="Västerbottens län">Västerbottens län</option>
+<option value="Västernorrlands län">Västernorrlands län</option>
+<option value="Västmanlands län">Västmanlands län</option>
+<option value="Västra Götalands län">Västra Götalands län</option>
+<option value="Örebro län">Örebro län</option>
+<option value="Östergötlands län">Östergötlands län</option>
+</select></div>
+<fieldset>
+<legend class="block text-sm font-semibold text-slate-300 mb-2">Teknik</legend>
+<div class="flex flex-wrap gap-x-6 gap-y-2">
+<label class="flex gap-2 items-center text-sm text-slate-300"><input class="h-5 w-5 border-slate-600 bg-slate-950 text-blue-600 focus:ring-blue-500" name="technology" type="radio" value="vind"/><span>Vind</span></label>
+<label class="flex gap-2 items-center text-sm text-slate-300"><input class="h-5 w-5 border-slate-600 bg-slate-950 text-blue-600 focus:ring-blue-500" name="technology" type="radio" value="sol"/><span>Sol</span></label>
+<label class="flex gap-2 items-center text-sm text-slate-300"><input class="h-5 w-5 border-slate-600 bg-slate-950 text-blue-600 focus:ring-blue-500" name="technology" type="radio" value="batteri"/><span>Batteri</span></label>
+</div>
+</fieldset>
+<div><label class="block text-sm font-semibold text-slate-300 mb-2" for="ak-text">Avtalstext</label>
+<textarea class="w-full bg-slate-950 border border-slate-700 px-4 py-3 rounded-xl outline-none focus:border-blue-500 text-white placeholder-slate-500" id="ak-text" name="contract_text" maxlength="60000" placeholder="Klistra in arrendeavtalets text här" rows="8"></textarea></div>
+<div><label class="block text-sm font-semibold text-slate-300 mb-2" for="ak-file">Eller ladda upp en textfil <span class="text-slate-500 font-normal">(.txt)</span></label>
+<input class="block w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-slate-800 file:text-slate-200" id="ak-file" accept=".txt" type="file"/>
+<p class="text-slate-500 text-xs mt-2">Filen läses i din webbläsare och hamnar i rutan ovan.</p></div>
+<div class="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
+<p class="text-slate-300 text-sm mb-3"><b class="text-white">Har du avtalet som PDF?</b> Kryssa i rutan så svarar vi och du bifogar det i svaret på bekräftelsemejlet. Då behöver du inte klistra in texten.</p>
+<label class="flex gap-3 text-sm text-slate-300"><input class="mt-1 h-5 w-5 rounded border-slate-600 bg-slate-950 text-blue-600 focus:ring-blue-500" id="ak-pdf" name="sends_pdf" type="checkbox"/><span>Jag skickar avtalet som PDF via mejl</span></label>
+</div>
+<div class="pt-2 border-t border-slate-700/60">
+<label class="flex gap-3 text-sm text-slate-300"><input class="mt-1 h-5 w-5 rounded border-slate-600 bg-slate-950 text-blue-600 focus:ring-blue-500" id="ak-consent" name="consent" type="checkbox"/>
+<span>Jag samtycker till att Vindkollen/Adviseo använder mina uppgifter och mitt avtal bara för att leverera avtalskollen och fakturera mig.</span></label>
+</div>
+<div class="text-red-400 text-sm hidden" id="ak-error" role="alert"></div>
+<button class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white py-4 rounded-xl font-bold text-lg transition shadow-lg" id="ak-submit" type="submit" data-ak-offer data-paid="Beställ avtalskoll för 695 kr efter leverans →">Beställ gratis avtalskoll →</button>
+</form>
+<div class="hidden p-6 bg-emerald-500/15 border border-emerald-500/30 rounded-xl text-emerald-200" id="ak-success" role="status">
+<div class="font-bold text-lg mb-1">Tack – vi återkommer inom 3 vardagar.</div>
+<div class="mb-2" id="ak-success-price"></div>
+Du får ett bekräftelsemejl. Kryssade du i att du skickar avtalet som PDF: svara på det mejlet och bifoga PDF:en.
+</div>
+</div>
+</section>
+<script src="/static/js/avtalskoll-form.js"></script>
         <div class="bg-blue-900/10 border border-blue-500/20 rounded-2xl p-8 my-10 text-center">
             <h3 class="text-2xl font-bold text-white mb-4">Vad kan din mark ge?</h3>
             <p class="text-slate-300 mb-6">Använd vår arrendekalkylator för att räkna ut den uppskattade ersättningen baserat på antal verk och din region.</p>

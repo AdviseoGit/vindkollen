@@ -635,6 +635,7 @@ class AvtalskollIn(BaseModel):
     contract_text: str = Field(default="", max_length=60000)
     sends_pdf: bool = False
     consent: bool
+    source_page: Optional[str] = Field(default=None, max_length=64, pattern=r"^[a-z0-9_-]+$")
 
     @field_validator("name", "county")
     @classmethod
@@ -1570,7 +1571,7 @@ async def capture_avtalskoll_order(lead: AvtalskollIn, background: BackgroundTas
         "county": lead.county,
         "role": f"avtalskoll: {lead.technology}",
         "segment": "avtalskoll",
-        "source": "avtalskoll",
+        "source": f"avtalskoll_{lead.source_page}"[:64] if lead.source_page else "avtalskoll",
         "consent_partner_share": False,
         "message": message,
     }

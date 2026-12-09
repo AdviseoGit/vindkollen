@@ -82,7 +82,8 @@
         technology: technology,
         contract_text: contract,
         sends_pdf: sendsPdf,
-        consent: true
+        consent: true,
+        source_page: form.dataset.source || null
       })
     })
       .then(function (r) {
@@ -96,7 +97,7 @@
           return showError(detailMessage(res.data) || 'Något gick fel. Försök igen eller mejla info@vindkoll.se.');
         }
         if (typeof gtag === 'function') {
-          gtag('event', 'avtalskoll_order', { technology: technology, county: county, value: res.data.gratis ? 0 : 695, currency: 'SEK' });
+          gtag('event', 'avtalskoll_order', { technology: technology, county: county, value: res.data.gratis ? 0 : 695, currency: 'SEK', page: form.dataset.source || 'avtalskoll' });
         }
         var price = document.getElementById('ak-success-price');
         if (price) price.textContent = res.data.gratis
